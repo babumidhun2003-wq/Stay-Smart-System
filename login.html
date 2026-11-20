@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stay Smart | Customer Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --navy: #0b1220;
+            --navy-light: #17243a;
+            --gold: #d7b56d;
+            --gold-light: #f0d9a0;
+            --ivory: #f8f5ed;
+            --muted: #7b8493;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(5, 12, 25, 0.88),
+                    rgba(11, 18, 32, 0.58)
+                ),
+                url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=85");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 42px 38px;
+            background: rgba(248, 245, 237, 0.98);
+            border: 1px solid rgba(215, 181, 109, 0.75);
+            border-radius: 20px;
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.42);
+            animation: appear 0.55s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--navy);
+            border: 2px solid var(--gold);
+            font-size: 35px;
+            box-shadow: 0 7px 20px rgba(11, 18, 32, 0.18);
+        }
+
+        .brand h1 {
+            color: var(--navy);
+            font-size: 27px;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: #7b6a49;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 65px;
+            height: 3px;
+            margin: 19px auto;
+            background: var(--gold);
+            border-radius: 5px;
+        }
+
+        h2 {
+            color: var(--navy);
+            font-size: 21px;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+            margin-bottom: 27px;
+        }
+
+        label {
+            display: block;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 14px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #d9d5ca;
+            border-radius: 9px;
+            background: #fff;
+            color: var(--navy);
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #b9954f;
+            box-shadow: 0 0 0 3px rgba(215, 181, 109, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--gold);
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            color: var(--gold-light);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #24344d, var(--navy));
+            box-shadow: 0 8px 20px rgba(11, 18, 32, 0.2);
+            transform: translateY(-2px);
+        }
+
+        #message {
+            min-height: 18px;
+            margin-top: 12px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .register-link,
+        .admin-link {
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .register-link {
+            margin-top: 20px;
+            color: #6f7681;
+        }
+
+        .register-link a,
+        .admin-link a {
+            color: #8a692b;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-link a:hover,
+        .admin-link a:hover {
+            color: var(--navy);
+            text-decoration: underline;
+        }
+
+        .admin-link {
+            border-top: 1px solid #e5dfd2;
+            margin-top: 19px;
+            padding-top: 17px;
+            color: #6f7681;
+        }
+
+        .security {
+            margin-top: 24px;
+            padding-top: 17px;
+            border-top: 1px solid #e5dfd2;
+            text-align: center;
+            color: #777d86;
+            font-size: 11px;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+                padding: 32px 24px;
+            }
+
+            .brand h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="login-container">
+
+        <header class="brand">
+            <div class="logo">🏨</div>
+            <h1>Stay Smart</h1>
+            <p class="tagline">Comfort · Luxury · Hospitality</p>
+            <div class="divider"></div>
+        </header>
+
+        <h2>Customer Login</h2>
+        <p class="subtitle">Welcome back. Your stay begins here.</p>
+
+        <!-- Existing login action and field names are preserved -->
+        <form action="login" method="post">
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">SIGN IN &nbsp; →</button>
+        </form>
+
+        <div id="message"></div>
+
+        <p class="register-link">
+            New to Stay Smart?
+            <a href="register.html">Create an account</a>
+        </p>
+
+        <p class="admin-link">
+            Staff access?
+            <a href="admin_login.html">Admin Login →</a>
+        </p>
+
+        <div class="security">
+            🔒 &nbsp; SECURE CUSTOMER ACCESS
+        </div>
+
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const msgDiv = document.getElementById("message");
+        const err = params.get("error");
+        const reg = params.get("registered");
+        const logout = params.get("logout");
+
+        if (reg === "success") {
+            msgDiv.style.color = "#16804a";
+            msgDiv.textContent = "Registration successful! Please log in.";
+        } else if (logout === "success") {
+            msgDiv.style.color = "#16804a";
+            msgDiv.textContent = "You have been logged out successfully.";
+        } else if (err === "invalid") {
+            msgDiv.style.color = "#bd3434";
+            msgDiv.textContent = "Invalid username or password!";
+        } else if (err === "empty") {
+            msgDiv.style.color = "#bd3434";
+            msgDiv.textContent = "Please enter both username and password.";
+        } else if (err === "database") {
+            msgDiv.style.color = "#bd3434";
+            msgDiv.textContent = "Database error. Please try again later.";
+        } else if (err === "unauthorized") {
+            msgDiv.style.color = "#bd3434";
+            msgDiv.textContent = "Please log in to access this page.";
+        }
+    </script>
+</body>
+</html>

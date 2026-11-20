@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Stay Smart - Admin Dashboard</title>
+
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+    font-family: Arial, sans-serif;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            #5dade2,
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 90% 90%,
+            #48c9b0,
+            transparent 25%
+        ),
+
+        linear-gradient(
+            135deg,
+            #12355b,
+            #1e88e5
+        );
+
+    padding: 30px;
+}
+
+
+/* HEADER */
+
+.header {
+
+    background: white;
+
+    padding: 20px 30px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.2);
+}
+
+
+.header h1 {
+
+    color: #12355b;
+}
+
+
+.logout {
+
+    background: #dc3545;
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+.logout:hover {
+
+    background: #b02a37;
+}
+
+
+/* BUTTONS */
+
+.buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+    flex-wrap: wrap;
+}
+
+
+.buttons a {
+
+    background: white;
+
+    color: #12355b;
+
+    padding: 14px 22px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,0,0,0.15);
+}
+
+
+.buttons a:hover {
+
+    background: #eaf4ff;
+}
+
+
+/* CONTAINER */
+
+.container {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.2);
+}
+
+
+h2 {
+
+    color: #12355b;
+
+    margin-bottom: 20px;
+}
+
+
+/* HOTEL */
+
+.hotel {
+
+    border: 1px solid #ddd;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    margin-bottom: 20px;
+
+    background: #ffffff;
+}
+
+
+.hotel h3 {
+
+    color: #168aad;
+
+    margin-bottom: 8px;
+}
+
+
+.hotel p {
+
+    margin-bottom: 7px;
+
+    color: #555;
+}
+
+
+/* HOTEL IMAGE */
+
+.hotel-image {
+
+    width: 100%;
+
+    max-width: 450px;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    margin: 12px 0;
+}
+
+
+/* ROOM */
+
+.room {
+
+    background: #f5f7fa;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid #ddd;
+}
+
+
+.room-image {
+
+    width: 100%;
+
+    max-width: 350px;
+
+    height: 160px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+    margin-top: 10px;
+
+    margin-bottom: 10px;
+}
+
+
+/* AVAILABLE */
+
+.available {
+
+    color: green;
+
+    font-weight: bold;
+}
+
+
+/* BOOKED */
+
+.booked {
+
+    color: red;
+
+    font-weight: bold;
+}
+
+
+/* STATUS BOX */
+
+.status-box {
+
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    margin-top: 8px;
+
+    font-weight: bold;
+}
+
+
+.status-available {
+
+    background: #d1e7dd;
+
+    color: #0f5132;
+}
+
+
+.status-booked {
+
+    background: #f8d7da;
+
+    color: #842029;
+}
+
+
+/* DELETE */
+
+.delete {
+
+    background: #dc3545;
+
+    color: white;
+
+    border: none;
+
+    padding: 7px 12px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    margin-top: 10px;
+}
+
+
+.delete:hover {
+
+    background: #b02a37;
+}
+
+
+/* CUSTOMER BOOKING INFO */
+
+.booking-info {
+
+    margin-top: 10px;
+
+    padding: 10px;
+
+    background: #fff3cd;
+
+    border-radius: 8px;
+
+    color: #664d03;
+
+    font-size: 14px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+    body {
+
+        padding: 15px;
+    }
+
+
+    .header {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        text-align: center;
+    }
+
+
+    .buttons {
+
+        flex-direction: column;
+    }
+
+
+    .buttons a {
+
+        text-align: center;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>
+        🏨 Stay Smart - Admin Dashboard
+    </h1>
+
+
+    <a
+        href="login.html"
+        class="logout">
+
+        Logout
+
+    </a>
+
+</div>
+
+
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+
+    <a href="add_hotel.html">
+
+        ➕ Add Hotel
+
+    </a>
+
+
+    <a href="add_room.html">
+
+        🛏️ Add Room
+
+    </a>
+
+
+    <a href="adminBookings">
+    View Bookings
+</a>
+
+    <a href="customer_dashboard.html">
+
+        👤 Customer View
+
+    </a>
+
+
+</div>
+
+
+
+<!-- CONTENT -->
+
+<div class="container">
+
+
+    <h2>
+        🏨 Hotels & Rooms
+    </h2>
+
+
+    <div id="hotelList"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================
+   DISPLAY HOTELS
+===================================== */
+
+function displayHotels() {
+
+
+    /*
+     * ALWAYS GET LATEST DATA
+     */
+
+    const hotels =
+
+        JSON.parse(
+            localStorage.getItem("hotels")
+        ) || [];
+
+
+    const bookings =
+
+        JSON.parse(
+            localStorage.getItem("bookings")
+        ) || [];
+
+
+    const hotelList =
+
+        document.getElementById(
+            "hotelList"
+        );
+
+
+    hotelList.innerHTML = "";
+
+
+
+    /* NO HOTELS */
+
+    if (hotels.length === 0) {
+
+        hotelList.innerHTML =
+
+            `
+            <p>
+                No hotels added yet.
+            </p>
+            `;
+
+        return;
+    }
+
+
+
+    /* =====================================
+       LOOP HOTELS
+    ===================================== */
+
+    hotels.forEach(
+        function(hotel, index) {
+
+
+            let roomsHTML = "";
+
+
+
+            /* =====================================
+               HOTEL ROOMS
+            ===================================== */
+
+            if (
+                hotel.rooms &&
+                hotel.rooms.length > 0
+            ) {
+
+
+                hotel.rooms.forEach(
+                    function(room, roomIndex) {
+
+
+                        /*
+                         * CHECK ROOM STATUS
+                         *
+                         * Customer booking can set:
+                         *
+                         * booked = true
+                         * available = false
+                         * bookingStatus = "Booked"
+                         */
+
+                        const isBooked =
+
+                            room.booked === true ||
+
+                            room.available === false ||
+
+                            room.bookingStatus ===
+                            "Booked";
+
+
+
+                        let status;
+
+                        let statusClass;
+
+
+
+                        if (isBooked) {
+
+                            status =
+                                "🔴 Booked";
+
+                            statusClass =
+                                "status-booked";
+
+                        }
+
+                        else {
+
+                            status =
+                                "🟢 Available";
+
+                            statusClass =
+                                "status-available";
+
+                        }
+
+
+
+                        /* =====================================
+                           FIND CUSTOMER BOOKING
+                        ===================================== */
+
+                        const roomBooking =
+
+                            bookings.find(
+                                function(booking) {
+
+                                    return (
+
+                                        booking.hotelName ===
+                                        hotel.name
+
+                                        &&
+
+                                        String(
+                                            booking.roomNumber
+                                        ) ===
+                                        String(
+                                            room.number
+                                        )
+
+                                        &&
+
+                                        booking.status ===
+                                        "Booked"
+
+                                    );
+
+                                }
+                            );
+
+
+
+                        let bookingInfo = "";
+
+
+
+                        if (
+                            isBooked &&
+                            roomBooking
+                        ) {
+
+                            bookingInfo = `
+
+                                <div class="booking-info">
+
+                                    👤
+                                    <strong>
+                                        Customer:
+                                    </strong>
+
+                                    ${roomBooking.customerName}
+
+                                    <br>
+
+                                    📅
+                                    <strong>
+                                        Booking Date:
+                                    </strong>
+
+                                    ${roomBooking.date}
+
+                                    <br>
+
+                                    💰
+                                    <strong>
+                                        Price:
+                                    </strong>
+
+                                    ₹${roomBooking.price}
+
+                                </div>
+
+                            `;
+
+                        }
+
+
+
+                        /* =====================================
+                           ROOM HTML
+                        ===================================== */
+
+                        roomsHTML += `
+
+                            <div class="room">
+
+
+                                ${
+                                    room.image
+                                    ?
+
+                                    `
+                                    <img
+                                        src="${room.image}"
+                                        class="room-image"
+                                        alt="Room Photo"
+                                    >
+                                    `
+
+                                    :
+
+                                    ""
+                                }
+
+
+                                🛏️
+
+                                <strong>
+                                    Room ${room.number}
+                                </strong>
+
+                                <br><br>
+
+
+                                Type:
+
+                                ${room.type}
+
+                                <br>
+
+
+                                Price:
+
+                                ₹${room.price}
+
+                                <br>
+
+
+                                Status:
+
+                                <span
+                                    class="status-box ${statusClass}">
+
+                                    ${status}
+
+                                </span>
+
+
+                                ${bookingInfo}
+
+
+                                <br>
+
+
+                                <button
+                                    class="delete"
+                                    onclick="
+                                    deleteRoom(
+                                        ${index},
+                                        ${roomIndex}
+                                    )">
+
+                                    Delete Room
+
+                                </button>
+
+
+                            </div>
+
+                        `;
+
+                    }
+                );
+
+            }
+
+
+            /* =====================================
+               NO ROOMS
+            ===================================== */
+
+            else {
+
+                roomsHTML =
+
+                    `
+                    <p>
+                        No rooms added.
+                    </p>
+                    `;
+
+            }
+
+
+
+            /* =====================================
+               HOTEL HTML
+            ===================================== */
+
+            hotelList.innerHTML += `
+
+                <div class="hotel">
+
+
+                    ${
+                        hotel.image
+
+                        ?
+
+                        `
+                        <img
+                            src="${hotel.image}"
+                            class="hotel-image"
+                            alt="Hotel Photo"
+                        >
+                        `
+
+                        :
+
+                        ""
+                    }
+
+
+                    <h3>
+
+                        🏨
+                        ${hotel.name}
+
+                    </h3>
+
+
+                    <p>
+
+                        📍
+                        ${hotel.location}
+
+                    </p>
+
+
+                    <p>
+
+                        ${hotel.description || ""}
+
+                    </p>
+
+
+                    <h4>
+
+                        🛏️ Rooms
+
+                    </h4>
+
+
+                    ${roomsHTML}
+
+
+                    <button
+                        class="delete"
+                        onclick="
+                        deleteHotel(${index})">
+
+                        Delete Hotel
+
+                    </button>
+
+
+                </div>
+
+            `;
+
+        }
+    );
+
+}
+
+
+
+/* =====================================
+   DELETE HOTEL
+===================================== */
+
+function deleteHotel(index) {
+
+
+    if (
+        confirm(
+            "Delete this hotel?"
+        )
+    ) {
+
+
+        const hotels =
+
+            JSON.parse(
+                localStorage.getItem("hotels")
+            ) || [];
+
+
+        hotels.splice(
+            index,
+            1
+        );
+
+
+        localStorage.setItem(
+            "hotels",
+            JSON.stringify(hotels)
+        );
+
+
+        displayHotels();
+
+    }
+
+}
+
+
+
+/* =====================================
+   DELETE ROOM
+===================================== */
+
+function deleteRoom(
+    hotelIndex,
+    roomIndex
+) {
+
+
+    if (
+        confirm(
+            "Delete this room?"
+        )
+    ) {
+
+
+        const hotels =
+
+            JSON.parse(
+                localStorage.getItem("hotels")
+            ) || [];
+
+
+        hotels[
+            hotelIndex
+        ].rooms.splice(
+            roomIndex,
+            1
+        );
+
+
+        localStorage.setItem(
+            "hotels",
+            JSON.stringify(hotels)
+        );
+
+
+        displayHotels();
+
+    }
+
+}
+
+
+
+/* =====================================
+   START
+===================================== */
+
+displayHotels();
+
+
+</script>
+
+
+</body>
+
+</html>

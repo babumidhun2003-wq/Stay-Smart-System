@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Stay Smart - Admin Bookings</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            #5dade2,
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 90% 90%,
+            #48c9b0,
+            transparent 25%
+        ),
+
+        linear-gradient(
+            135deg,
+            #12355b,
+            #1e88e5
+        );
+
+    padding: 30px;
+}
+
+
+/* HEADER */
+
+.header {
+
+    background: white;
+
+    padding: 20px 30px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.2);
+}
+
+.header h1 {
+    color: #12355b;
+}
+
+.back {
+
+    background: #12355b;
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+
+/* CONTAINER */
+
+.container {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.2);
+}
+
+h2 {
+
+    color: #12355b;
+
+    margin-bottom: 25px;
+}
+
+
+/* BOOKING CARD */
+
+.booking {
+
+    border: 1px solid #ddd;
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+    margin-bottom: 20px;
+
+    background: #f8fbff;
+}
+
+.booking h3 {
+
+    color: #168aad;
+
+    margin-bottom: 15px;
+}
+
+.booking p {
+
+    margin-bottom: 9px;
+
+    color: #444;
+}
+
+
+/* SECTION */
+
+.section-title {
+
+    margin-top: 18px;
+
+    margin-bottom: 12px;
+
+    color: #12355b;
+
+    border-bottom: 1px solid #ddd;
+
+    padding-bottom: 7px;
+}
+
+
+/* STATUS */
+
+.status {
+
+    display: inline-block;
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+
+    background: #d1e7dd;
+
+    color: #0f5132;
+}
+
+
+/* PAYMENT BOX */
+
+.payment-box {
+
+    margin-top: 18px;
+
+    padding: 18px;
+
+    background: #eaf7ff;
+
+    border-left: 5px solid #168aad;
+
+    border-radius: 10px;
+}
+
+.payment-box p {
+
+    margin-bottom: 9px;
+}
+
+.payment-success {
+
+    color: #198754;
+
+    font-weight: bold;
+}
+
+.payment-id {
+
+    font-family: monospace;
+
+    background: white;
+
+    padding: 5px 8px;
+
+    border-radius: 5px;
+
+    color: #12355b;
+}
+
+
+/* DELETE */
+
+.delete {
+
+    background: #dc3545;
+
+    color: white;
+
+    border: none;
+
+    padding: 9px 15px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    margin-top: 15px;
+
+    font-weight: bold;
+}
+
+.delete:hover {
+
+    background: #b02a37;
+}
+
+
+/* EMPTY */
+
+.empty {
+
+    text-align: center;
+
+    padding: 50px;
+
+    color: #777;
+
+    background: #f5f7fa;
+
+    border-radius: 10px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .header {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        text-align: center;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+}
+
+</style>
+
+<meta http-equiv="refresh" content="0; url=adminBookings">
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>
+        📋 Stay Smart - Admin Bookings
+    </h1>
+
+    <a
+       href="adminDashboard"
+        class="back">
+
+        ← Admin Dashboard
+
+    </a>
+
+</div>
+
+
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <h2>
+        📋 All Customer Bookings & Payments
+    </h2>
+
+    <div id="bookingList"></div>
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================
+   DISPLAY BOOKINGS
+===================================== */
+
+function displayBookings() {
+
+
+    const bookings =
+
+        JSON.parse(
+            localStorage.getItem("bookings")
+        ) || [];
+
+
+    const bookingList =
+
+        document.getElementById(
+            "bookingList"
+        );
+
+
+    bookingList.innerHTML = "";
+
+
+
+    /* NO BOOKINGS */
+
+    if (bookings.length === 0) {
+
+        bookingList.innerHTML = `
+
+            <div class="empty">
+
+                <h3>
+                    📭 No Bookings Yet
+                </h3>
+
+                <br>
+
+                <p>
+                    Customer bookings and
+                    payment details will
+                    appear here.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+
+    /* =====================================
+       DISPLAY EACH BOOKING
+    ===================================== */
+
+    bookings.forEach(
+        function(booking, index) {
+
+
+            bookingList.innerHTML += `
+
+                <div class="booking">
+
+
+                    <!-- HOTEL -->
+
+                    <h3>
+
+                        🏨
+                        ${booking.hotelName}
+
+                    </h3>
+
+
+
+                    <p>
+
+                        📍
+                        <strong>
+                            Location:
+                        </strong>
+
+                        ${booking.hotelLocation || "N/A"}
+
+                    </p>
+
+
+
+                    <!-- CUSTOMER -->
+
+                    <h4 class="section-title">
+
+                        👤 Customer Details
+
+                    </h4>
+
+
+                    <p>
+
+                        <strong>
+                            Customer Name:
+                        </strong>
+
+                        ${booking.customerName || "N/A"}
+
+                    </p>
+
+
+
+                    <!-- ROOM -->
+
+                    <h4 class="section-title">
+
+                        🛏️ Room Details
+
+                    </h4>
+
+
+                    <p>
+
+                        <strong>
+                            Room Number:
+                        </strong>
+
+                        ${booking.roomNumber || "N/A"}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Room Type:
+                        </strong>
+
+                        ${booking.roomType || "N/A"}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Price:
+                        </strong>
+
+                        ₹${booking.price || 0}
+
+                    </p>
+
+
+
+                    <!-- BOOKING -->
+
+                    <h4 class="section-title">
+
+                        📅 Booking Details
+
+                    </h4>
+
+
+                    <p>
+
+                        <strong>
+                            Booking Date:
+                        </strong>
+
+                        ${booking.date || "N/A"}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Booking Status:
+                        </strong>
+
+                        <span class="status">
+
+                            ${booking.status || "Booked"}
+
+                        </span>
+
+                    </p>
+
+
+
+                    <!-- PAYMENT -->
+
+                    <div class="payment-box">
+
+
+                        <h4 class="section-title">
+
+                            💳 Payment Details
+
+                        </h4>
+
+
+                        <p>
+
+                            💰
+                            <strong>
+                                Amount Paid:
+                            </strong>
+
+                            ₹${booking.price || 0}
+
+                        </p>
+
+
+                        <p>
+
+                            💳
+                            <strong>
+                                Payment Method:
+                            </strong>
+
+                            ${booking.paymentMethod || "N/A"}
+
+                        </p>
+
+
+                        <p>
+
+                            🧾
+                            <strong>
+                                Payment ID:
+                            </strong>
+
+                            <span class="payment-id">
+
+                                ${booking.paymentId || "N/A"}
+
+                            </span>
+
+                        </p>
+
+
+                        <p>
+
+                            🕐
+                            <strong>
+                                Payment Date:
+                            </strong>
+
+                            ${booking.paymentDate || "N/A"}
+
+                        </p>
+
+
+                        <p>
+
+                            📌
+                            <strong>
+                                Payment Status:
+                            </strong>
+
+                            <span class="payment-success">
+
+                                ${
+                                    booking.paymentStatus ||
+                                    "Not Available"
+                                }
+
+                            </span>
+
+                        </p>
+
+
+                    </div>
+
+
+
+                    <!-- DELETE -->
+
+                    <button
+                        class="delete"
+                        onclick="
+                            deleteBooking(${index})
+                        ">
+
+                        🗑️ Delete Booking
+
+                    </button>
+
+
+                </div>
+
+            `;
+
+        }
+    );
+
+}
+
+
+
+/* =====================================
+   DELETE BOOKING
+===================================== */
+
+function deleteBooking(index) {
+
+
+    if (
+        !confirm(
+            "Delete this booking and payment record?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    const bookings =
+
+        JSON.parse(
+            localStorage.getItem("bookings")
+        ) || [];
+
+
+    const booking =
+        bookings[index];
+
+
+    if (!booking) {
+
+        return;
+
+    }
+
+
+    /* REMOVE BOOKING */
+
+    bookings.splice(
+        index,
+        1
+    );
+
+
+    localStorage.setItem(
+
+        "bookings",
+
+        JSON.stringify(bookings)
+
+    );
+
+
+
+    /* =====================================
+       MAKE ROOM AVAILABLE AGAIN
+    ===================================== */
+
+    const hotels =
+
+        JSON.parse(
+            localStorage.getItem("hotels")
+        ) || [];
+
+
+    hotels.forEach(
+        function(hotel) {
+
+
+            if (
+                hotel.name ===
+                booking.hotelName
+            ) {
+
+
+                if (
+                    hotel.rooms
+                ) {
+
+
+                    hotel.rooms.forEach(
+                        function(room) {
+
+
+                            if (
+
+                                String(
+                                    room.number
+                                ) ===
+
+                                String(
+                                    booking.roomNumber
+                                )
+
+                            ) {
+
+
+                                room.booked =
+                                    false;
+
+
+                                room.available =
+                                    true;
+
+
+                                room.bookingStatus =
+                                    "Available";
+
+                            }
+
+                        }
+                    );
+
+                }
+
+            }
+
+        }
+    );
+
+
+
+    /* SAVE HOTELS */
+
+    localStorage.setItem(
+
+        "hotels",
+
+        JSON.stringify(
+            hotels
+        )
+
+    );
+
+
+
+    /* REFRESH */
+
+    displayBookings();
+
+}
+
+
+
+/* =====================================
+   START
+===================================== */
+
+displayBookings();
+
+
+</script>
+<meta http-equiv='refresh' content='0;url=adminBookings'> 
+
+
+</body>
+
+</html>

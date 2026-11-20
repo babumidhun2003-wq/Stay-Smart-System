@@ -1,0 +1,21 @@
+
+
+# Java compiled files
+*.class
+
+# Build output
+out/
+build/
+target/
+
+# IDE files
+.idea/
+.vscode/
+
+# Temporary files
+*.log
+*.tmp
+
+# Sensitive configuration
+.env
+

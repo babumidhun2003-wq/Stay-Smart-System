@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Stay Smart - My Bookings</title>
+<meta http-equiv="refresh" content="0; url=myBookings">
+<script>window.location.replace("myBookings");</script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+
+    background:
+        radial-gradient(circle at 15% 20%, #5dade2, transparent 25%),
+        radial-gradient(circle at 85% 80%, #48c9b0, transparent 25%),
+        linear-gradient(135deg, #12355b, #1e88e5);
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.header {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.header h1 {
+    color: #12355b;
+}
+
+.header a {
+    color: #1e88e5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.booking-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.booking-card h2 {
+    color: #12355b;
+    margin-bottom: 12px;
+}
+
+.booking-card p {
+    margin: 7px 0;
+    color: #555;
+}
+
+.status {
+    color: green;
+    font-weight: bold;
+}
+
+.no-bookings {
+    background: white;
+    padding: 50px;
+    text-align: center;
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 20px;
+
+    background: #12355b;
+    color: white;
+
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>
+            📋 My Bookings
+        </h1>
+
+        <a href="customer_dashboard.html">
+            ← Back
+        </a>
+
+    </div>
+
+
+    <div id="bookingsContainer"></div>
+
+</div>
+
+
+<script>
+
+const bookings =
+    JSON.parse(
+        localStorage.getItem("bookings")
+    ) || [];
+
+
+const container =
+    document.getElementById(
+        "bookingsContainer"
+    );
+
+
+/* NO BOOKINGS */
+
+if (bookings.length === 0) {
+
+    container.innerHTML = `
+
+        <div class="no-bookings">
+
+            <h2>
+                📋 No Bookings Yet
+            </h2>
+
+            <p>
+                You have not booked any rooms yet.
+            </p>
+
+            <a
+                href="customer_dashboard.html"
+                class="back-btn">
+
+                🏨 Browse Hotels
+
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+
+/* SHOW BOOKINGS */
+
+else {
+
+    bookings.forEach(
+        function(booking, index) {
+
+            const card =
+                document.createElement("div");
+
+            card.className =
+                "booking-card";
+
+
+            card.innerHTML = `
+
+                <h2>
+                    🏨 ${booking.hotelName}
+                </h2>
+
+                <p>
+                    👤 Customer:
+                    ${booking.customerName}
+                </p>
+
+                <p>
+                    📍 Location:
+                    ${booking.hotelLocation || "Not available"}
+                </p>
+
+                <p>
+                    🛏️ Room:
+                    ${booking.roomNumber}
+                </p>
+
+                <p>
+                    ⭐ Room Type:
+                    ${booking.roomType}
+                </p>
+
+                <p>
+                    💰 Price:
+                    ₹${booking.price}
+                </p>
+
+                <p>
+                    📅 Booking Date:
+                    ${booking.date}
+                </p>
+
+                <p>
+                    Status:
+                    <span class="status">
+                        ${booking.status}
+                    </span>
+                </p>
+
+            `;
+
+
+            container.appendChild(card);
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stay Smart - Customer Details</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            padding: 30px;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    #5dade2,
+                    transparent 25%
+                ),
+
+                radial-gradient(
+                    circle at 85% 80%,
+                    #48c9b0,
+                    transparent 25%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #12355b,
+                    #1e88e5
+                );
+        }
+
+        .container {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0, 0, 0, 0.25);
+        }
+
+        .logo {
+
+            text-align: center;
+
+            font-size: 45px;
+
+            margin-bottom: 8px;
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: #12355b;
+
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #168aad;
+
+            margin-bottom: 25px;
+
+            font-size: 16px;
+        }
+
+        .count {
+
+            background: #e8f4ff;
+
+            color: #12355b;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+            font-weight: bold;
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            overflow: hidden;
+
+            border-radius: 10px;
+        }
+
+        th {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #12355b,
+                    #1e88e5
+                );
+
+            color: white;
+
+            padding: 15px;
+
+            text-align: left;
+        }
+
+        td {
+
+            padding: 14px;
+
+            border-bottom: 1px solid #ddd;
+
+            color: #333;
+        }
+
+        tr:hover {
+
+            background: #f2f8fc;
+        }
+
+        .number {
+
+            font-weight: bold;
+
+            color: #168aad;
+        }
+
+        .username {
+
+            font-weight: bold;
+
+            color: #12355b;
+        }
+
+        .no-data {
+
+            text-align: center;
+
+            padding: 40px;
+
+            color: #777;
+
+            background: #f8f8f8;
+
+            border-radius: 10px;
+        }
+
+        .back {
+
+            display: block;
+
+            width: 200px;
+
+            margin: 25px auto 0;
+
+            padding: 12px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #12355b,
+                    #1e88e5
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .back:hover {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1e88e5,
+                    #168aad
+                );
+        }
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th,
+            td {
+                padding: 9px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="logo">
+        🏨
+    </div>
+
+
+    <h1>
+        Stay Smart System
+    </h1>
+
+
+    <p class="subtitle">
+        👥 Registered Customer Details
+    </p>
+
+
+    <div
+        class="count"
+        id="customerCount">
+    </div>
+
+
+    <div id="customerTable">
+    </div>
+
+
+    <a
+        href="admin_dashboard.html"
+        class="back">
+
+        ← Back to Admin Dashboard
+
+    </a>
+
+
+</div>
+
+
+<script>
+
+    // Get registered customers
+    const customers =
+        JSON.parse(
+            localStorage.getItem("customers")
+        ) || [];
+
+
+    // Customer count
+    document.getElementById(
+        "customerCount"
+    ).textContent =
+        "Total Customers: " +
+        customers.length;
+
+
+    const container =
+        document.getElementById(
+            "customerTable"
+        );
+
+
+    // No customers
+    if (customers.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="no-data">
+
+                👤 No customers registered yet.
+
+                <br><br>
+
+                Customer details will appear
+                here after registration.
+
+            </div>
+
+        `;
+
+    }
+
+
+    // Customers available
+    else {
+
+        let html = `
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Full Name
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Phone
+                        </th>
+
+                        <th>
+                            Username
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+        `;
+
+
+        customers.forEach(
+            (customer, index) => {
+
+                html += `
+
+                    <tr>
+
+                        <td class="number">
+                            ${index + 1}
+                        </td>
+
+                        <td>
+                            ${customer.fullName}
+                        </td>
+
+                        <td>
+                            ${customer.email}
+                        </td>
+
+                        <td>
+                            ${customer.phone}
+                        </td>
+
+                        <td class="username">
+                            ${customer.username}
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+        );
+
+
+        html += `
+
+                </tbody>
+
+            </table>
+
+        `;
+
+
+        container.innerHTML = html;
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

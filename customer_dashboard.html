@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Stay Smart - Customer Dashboard</title>
+<meta http-equiv="refresh" content="0; url=hotels">
+<script>window.location.replace("hotels");</script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            #5dade2,
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 90% 90%,
+            #48c9b0,
+            transparent 25%
+        ),
+
+        linear-gradient(
+            135deg,
+            #12355b,
+            #1e88e5
+        );
+
+    padding-bottom: 40px;
+}
+
+
+/* ================= HEADER ================= */
+
+.header {
+
+    background: white;
+
+    padding: 20px 40px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    box-shadow:
+        0 3px 15px
+        rgba(0,0,0,0.2);
+}
+
+.logo {
+
+    color: #12355b;
+
+    font-size: 24px;
+
+    font-weight: bold;
+}
+
+.header-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+.header-links a {
+
+    text-decoration: none;
+
+    color: #1e88e5;
+
+    font-weight: bold;
+}
+
+.header-links a:hover {
+
+    text-decoration: underline;
+}
+
+
+/* ================= MAIN ================= */
+
+.container {
+
+    max-width: 1150px;
+
+    margin: 35px auto;
+
+    padding: 0 20px;
+}
+
+
+/* ================= WELCOME ================= */
+
+.welcome {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    margin-bottom: 30px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.2);
+}
+
+.welcome h1 {
+
+    color: #12355b;
+
+    margin-bottom: 8px;
+}
+
+.welcome p {
+
+    color: #666;
+}
+
+
+/* ================= HOTEL GRID ================= */
+
+.hotel-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(300px, 1fr)
+        );
+
+    gap: 25px;
+}
+
+
+/* ================= HOTEL CARD ================= */
+
+.hotel-card {
+
+    background: white;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.25);
+
+    transition:
+        transform 0.2s;
+}
+
+.hotel-card:hover {
+
+    transform: translateY(-5px);
+}
+
+
+/* ================= HOTEL IMAGE ================= */
+
+.hotel-image {
+
+    width: 100%;
+
+    height: 210px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* ================= HOTEL CONTENT ================= */
+
+.hotel-content {
+
+    padding: 20px;
+}
+
+.hotel-content h2 {
+
+    color: #12355b;
+
+    margin-bottom: 8px;
+}
+
+.location {
+
+    color: #168aad;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.description {
+
+    color: #666;
+
+    line-height: 1.5;
+
+    margin-bottom: 15px;
+}
+
+
+/* ================= ROOMS ================= */
+
+.rooms-title {
+
+    color: #12355b;
+
+    margin-top: 15px;
+
+    margin-bottom: 10px;
+}
+
+.room {
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+    margin-bottom: 10px;
+
+    background: #f8fbff;
+}
+
+.room img {
+
+    width: 100%;
+
+    height: 130px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+    margin-bottom: 8px;
+}
+
+.room-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+}
+
+.room-type {
+
+    font-weight: bold;
+
+    color: #12355b;
+}
+
+.price {
+
+    color: #168aad;
+
+    font-weight: bold;
+}
+
+.available {
+
+    color: green;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+.booked {
+
+    color: red;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+
+/* ================= BOOK BUTTON ================= */
+
+.book-btn {
+
+    width: 100%;
+
+    padding: 10px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #12355b,
+            #1e88e5
+        );
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.book-btn:hover {
+
+    background:
+        linear-gradient(
+            135deg,
+            #1e88e5,
+            #168aad
+        );
+}
+
+
+/* ================= DISABLED BUTTON ================= */
+
+.book-btn:disabled {
+
+    background: #999;
+
+    cursor: not-allowed;
+}
+
+
+/* ================= NO HOTEL ================= */
+
+.no-hotels {
+
+    background: white;
+
+    padding: 45px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    color: #666;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.2);
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px) {
+
+    .header {
+
+        padding: 15px 20px;
+
+        flex-direction: column;
+
+        gap: 15px;
+
+    }
+
+    .header-links {
+
+        gap: 10px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .header-links a {
+
+        font-size: 13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+
+    <div class="logo">
+
+        🏨 Stay Smart
+
+    </div>
+
+
+    <div class="header-links">
+
+
+        <a href="customer_dashboard.html">
+
+            Home
+
+        </a>
+
+
+        <a href="my_bookings.html">
+
+            My Bookings
+
+        </a>
+
+
+        <a href="login.html">
+
+            Logout
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+
+    <div class="welcome">
+
+
+        <h1>
+
+            Welcome to Stay Smart 👋
+
+        </h1>
+
+
+        <p>
+
+            Explore hotels, view available rooms
+            and make your booking.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div
+        class="hotel-grid"
+        id="hotelGrid">
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* ==================================================
+   LOAD HOTELS
+================================================== */
+
+function loadHotels() {
+
+
+    const hotels =
+
+        JSON.parse(
+            localStorage.getItem("hotels")
+        ) || [];
+
+
+    const hotelGrid =
+
+        document.getElementById(
+            "hotelGrid"
+        );
+
+
+    hotelGrid.innerHTML = "";
+
+
+
+    /* ===============================
+       NO HOTELS
+    =============================== */
+
+    if (hotels.length === 0) {
+
+
+        hotelGrid.innerHTML = `
+
+            <div class="no-hotels">
+
+                <h2>
+                    🏨 No Hotels Available
+                </h2>
+
+                <br>
+
+                <p>
+
+                    Hotels added by the
+                    admin will appear here.
+
+                </p>
+
+            </div>
+
+        `;
+
+
+        return;
+
+    }
+
+
+
+    /* ===============================
+       DISPLAY HOTELS
+    =============================== */
+
+    hotels.forEach(
+        function(hotel, hotelIndex) {
+
+
+        let roomsHTML = "";
+
+
+
+        /* ============================
+           CHECK ROOMS
+        ============================ */
+
+        if (
+            hotel.rooms &&
+            hotel.rooms.length > 0
+        ) {
+
+
+            hotel.rooms.forEach(
+                function(room, roomIndex) {
+
+
+                /* ======================
+                   ROOM STATUS
+                ====================== */
+
+                const isAvailable =
+                    room.available !== false;
+
+
+
+                /* ======================
+                   AVAILABLE ROOM
+                ====================== */
+
+                if (isAvailable) {
+
+
+                    roomsHTML += `
+
+                        <div class="room">
+
+
+                            ${
+                                room.image
+
+                                ?
+
+                                `
+                                <img
+                                    src="${room.image}"
+                                    alt="Room Photo"
+                                >
+                                `
+
+                                :
+
+                                ""
+                            }
+
+
+
+                            <div class="room-info">
+
+
+                                <span
+                                    class="room-type">
+
+                                    🛏️ Room
+                                    ${room.number}
+
+                                </span>
+
+
+                                <span
+                                    class="price">
+
+                                    ₹${room.price}
+
+                                </span>
+
+
+                            </div>
+
+
+
+                            <p>
+
+                                ${room.type}
+
+                            </p>
+
+
+
+                            <p
+                                class="available">
+
+                                🟢 Available
+
+                            </p>
+
+
+
+                            <button
+                                class="book-btn"
+                                onclick="
+                                    bookRoom(
+                                        ${hotelIndex},
+                                        ${roomIndex}
+                                    )
+                                ">
+
+                                📅 Book This Room
+
+                            </button>
+
+
+                        </div>
+
+                    `;
+
+                }
+
+
+                /* ======================
+                   BOOKED ROOM
+                ====================== */
+
+                else {
+
+
+                    roomsHTML += `
+
+                        <div class="room">
+
+
+                            ${
+                                room.image
+
+                                ?
+
+                                `
+                                <img
+                                    src="${room.image}"
+                                    alt="Room Photo"
+                                >
+                                `
+
+                                :
+
+                                ""
+                            }
+
+
+
+                            <div class="room-info">
+
+
+                                <span
+                                    class="room-type">
+
+                                    🛏️ Room
+                                    ${room.number}
+
+                                </span>
+
+
+                                <span
+                                    class="price">
+
+                                    ₹${room.price}
+
+                                </span>
+
+
+                            </div>
+
+
+
+                            <p>
+
+                                ${room.type}
+
+                            </p>
+
+
+
+                            <p
+                                class="booked">
+
+                                🔴 Already Booked
+
+                            </p>
+
+
+
+                            <button
+                                class="book-btn"
+                                disabled>
+
+                                ❌ Not Available
+
+                            </button>
+
+
+                        </div>
+
+                    `;
+
+                }
+
+            });
+
+        }
+
+
+        /* ============================
+           NO ROOMS
+        ============================ */
+
+        if (roomsHTML === "") {
+
+
+            roomsHTML = `
+
+                <p
+                    style="
+                        color:#777;
+                        margin-top:10px;
+                    ">
+
+                    No rooms added yet.
+
+                </p>
+
+            `;
+
+        }
+
+
+
+        /* ============================
+           HOTEL CARD
+        ============================ */
+
+        const card =
+
+            document.createElement(
+                "div"
+            );
+
+
+        card.className =
+            "hotel-card";
+
+
+
+        card.innerHTML = `
+
+
+            ${
+                hotel.image
+
+                ?
+
+                `
+                <img
+                    class="hotel-image"
+                    src="${hotel.image}"
+                    alt="Hotel Photo"
+                >
+                `
+
+                :
+
+                `
+                <div
+                    class="hotel-image"
+                    style="
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        background:#e8f4ff;
+                        font-size:60px;
+                    ">
+
+                    🏨
+
+                </div>
+                `
+            }
+
+
+
+            <div class="hotel-content">
+
+
+                <h2>
+
+                    ${hotel.name}
+
+                </h2>
+
+
+                <p class="location">
+
+                    📍 ${hotel.location}
+
+                </p>
+
+
+                <p class="description">
+
+                    ${hotel.description || ""}
+
+                </p>
+
+
+                <h3 class="rooms-title">
+
+                    🛏️ Rooms
+
+                </h3>
+
+
+                ${roomsHTML}
+
+
+            </div>
+
+        `;
+
+
+
+        hotelGrid.appendChild(
+            card
+        );
+
+
+    });
+
+}
+
+
+
+/* ==================================================
+   BOOK ROOM
+================================================== */
+
+function bookRoom(
+    hotelIndex,
+    roomIndex
+) {
+
+
+    /* ===============================
+       GET HOTELS
+    =============================== */
+
+    const hotels =
+
+        JSON.parse(
+            localStorage.getItem("hotels")
+        ) || [];
+
+
+
+    const hotel =
+        hotels[hotelIndex];
+
+
+    if (!hotel) {
+
+        alert(
+            "Hotel not found."
+        );
+
+        return;
+
+    }
+
+
+
+    const room =
+        hotel.rooms[roomIndex];
+
+
+    if (!room) {
+
+        alert(
+            "Room not found."
+        );
+
+        return;
+
+    }
+
+
+
+    /* ===============================
+       CHECK AVAILABILITY
+    =============================== */
+
+    if (
+        room.available === false
+    ) {
+
+        alert(
+            "Sorry! This room is already booked."
+        );
+
+        return;
+
+    }
+
+
+
+    /* ===============================
+       CUSTOMER NAME
+    =============================== */
+
+    const customerName =
+
+        prompt(
+            "Enter your name:"
+        );
+
+
+    if (
+        !customerName ||
+        customerName.trim() === ""
+    ) {
+
+        alert(
+            "Customer name is required."
+        );
+
+        return;
+
+    }
+
+
+
+    /* ===============================
+       CREATE PENDING BOOKING
+    =============================== */
+
+    const pendingBooking = {
+
+
+        customerName:
+            customerName.trim(),
+
+
+        hotelName:
+            hotel.name,
+
+
+        hotelLocation:
+            hotel.location,
+
+
+        roomNumber:
+            room.number,
+
+
+        roomType:
+            room.type,
+
+
+        price:
+            room.price,
+
+
+        status:
+            "Payment Pending"
+
+    };
+
+
+
+    /* ===============================
+       SAVE PENDING BOOKING
+    =============================== */
+
+    localStorage.setItem(
+
+        "pendingBooking",
+
+        JSON.stringify(
+            pendingBooking
+        )
+
+    );
+
+
+
+    /* ===============================
+       GO TO PAYMENT
+    =============================== */
+
+    window.location.href =
+        "payment.html";
+
+}
+
+
+
+/* ==================================================
+   LOAD PAGE
+================================================== */
+
+loadHotels();
+
+
+</script>
+
+
+</body>
+
+</html>
